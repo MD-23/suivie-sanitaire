@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURVEI-CAM - Surveillance Épidémiologique Cameroun</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                <div class="logo-text">
+                    <h1>SURVEI-CAM</h1>
+                    <p>Surveillance Épidémiologique</p>
+                </div>
+            </div>
+            <button class="toggle-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="#" class="nav-item" data-page="saisie">
+                <i class="fas fa-plus-circle"></i>
+                <span>Nouveau cas</span>
+            </a>
+            <a href="#" class="nav-item" data-page="carte">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Cartographie</span>
+            </a>
+            <a href="#" class="nav-item" data-page="rapports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="#" class="nav-item" data-page="alertes">
+                <i class="fas fa-bell"></i>
+                <span>Alertes</span>
+                <span class="badge">3</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">DF</div>
+                <div class="user-details">
+                    <p class="user-name">Dr. FOUOSSONG</p>
+                    <p class="user-role">Directeur Régional</p>
+                </div>
+            </div>
+            <button class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Déconnexion</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <h2 id="page-title">Tableau de bord</h2>
+                <p class="header-subtitle">Région du Littoral</p>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGES CONTAINER -->
+        <div class="pages-container">
+            
+            <!-- PAGE DASHBOARD -->
+            <div class="page active" id="dashboard">
+                <!-- STATISTIQUES -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <p class="stat-label">Cas suspects</p>
+                                <h3 class="stat-value">47</h3>
+                                <p class="stat-change">+12% vs semaine dernière</p>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-activity"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card red">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <p class="stat-label">Cas confirmés</p>
+                                <h3 class="stat-value">23</h3>
+                                <p class="stat-change">+5% vs semaine dernière</p>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card yellow">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <p class="stat-label">Alertes actives</p>
+                                <h3 class="stat-value">3</h3>
+                                <p class="stat-change">-2 vs semaine dernière</p>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <p class="stat-label">Districts surveillés</p>
+                                <h3 class="stat-value">12</h3>
+                                <p class="stat-change">→ stable</p>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-map"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALERTES ET CAS -->
+                <div class="content-grid">
+                    <!-- ALERTES RÉCENTES -->
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Alertes récentes
+                        </h3>
+                        <div class="alerts-list">
+                            <div class="alert-item haute">
+                                <div class="alert-content">
+                                    <h4>Choléra</h4>
+                                    <p>Douala 3 • 8 cas</p>
+                                </div>
+                                <span class="alert-badge haute">Haute</span>
+                            </div>
+                            <div class="alert-item moyenne">
+                                <div class="alert-content">
+                                    <h4>Rougeole</h4>
+                                    <p>Yaoundé 2 • 5 cas</p>
+                                </div>
+                                <span class="alert-badge moyenne">Moyenne</span>
+                            </div>
+                            <div class="alert-item faible">
+                                <div class="alert-content">
+                                    <h4>Paludisme</h4>
+                                    <p>Bafoussam • 12 cas</p>
+                                </div>
+                                <span class="alert-badge faible">Faible</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DERNIERS CAS -->
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-stethoscope"></i>
+                            Derniers cas enregistrés
+                        </h3>
+                        <div class="cas-list">
+                            <div class="cas-item">
+                                <div class="cas-content">
+                                    <h4>Patient #001</h4>
+                                    <p>Choléra • Douala 3</p>
+                                </div>
+                                <span class="cas-badge suspect">Suspect</span>
+                            </div>
+                            <div class="cas-item">
+                                <div class="cas-content">
+                                    <h4>Patient #002</h4>
+                                    <p>Rougeole • Yaoundé 2</p>
+                                </div>
+                                <span class="cas-badge confirme">Confirmé</span>
+                            </div>
+                            <div class="cas-item">
+                                <div class="cas-content">
+                                    <h4>Patient #003</h4>
+                                    <p>Paludisme • Bafoussam</p>
+                                </div>
+                                <span class="cas-badge suspect">Suspect</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE SAISIE CAS -->
+            <div class="page" id="saisie">
+                <div class="card form-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-plus-circle"></i>
+                        Enregistrer un nouveau cas suspect
+                    </h3>
+                    <form class="case-form" id="caseForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>ID Patient *</label>
+                                <input type="text" required placeholder="Ex: 001">
+                            </div>
+                            <div class="form-group">
+                                <label>Âge *</label>
+                                <input type="number" required placeholder="Ex: 34">
+                            </div>
+                            <div class="form-group">
+                                <label>Sexe *</label>
+                                <select required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="M">Masculin</option>
+                                    <option value="F">Féminin</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Maladie suspectée *</label>
+                                <select required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="cholera">Choléra</option>
+                                    <option value="rougeole">Rougeole</option>
+                                    <option value="variole">Variole du singe</option>
+                                    <option value="paludisme">Paludisme</option>
+                                    <option value="typhoide">Fièvre typhoïde</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Zone/District *</label>
+                                <select required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="douala3">Douala 3</option>
+                                    <option value="yaounde2">Yaoundé 2</option>
+                                    <option value="bafoussam">Bafoussam</option>
+                                    <option value="garoua">Garoua</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Statut *</label>
+                                <select required>
+                                    <option value="suspect">Suspect</option>
+                                    <option value="confirme">Confirmé</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Symptômes observés</label>
+                            <textarea rows="4" placeholder="Décrire les symptômes observés..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Enregistrer le cas
+                            </button>
+                            <button type="button" class="btn-secondary">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PAGE CARTE -->
+            <div class="page" id="carte">
+                <div class="card">
+                    <h3 class="card-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Cartographie des foyers infectieux
+                    </h3>
+                    <div class="map-container">
+                        <i class="fas fa-map fa-4x"></i>
+                        <p>Carte interactive Leaflet</p>
+                        <p class="map-note">Intégration en cours...</p>
+                    </div>
+                    <div class="zones-grid">
+                        <div class="zone-card">
+                            <h4>Douala 3</h4>
+                            <p>8 cas recensés</p>
+                        </div>
+                        <div class="zone-card">
+                            <h4>Yaoundé 2</h4>
+                            <p>5 cas recensés</p>
+                        </div>
+                        <div class="zone-card">
+                            <h4>Bafoussam</h4>
+                            <p>12 cas recensés</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE RAPPORTS -->
+            <div class="page" id="rapports">
+                <div class="card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Rapports et statistiques
+                    </h3>
+                    <div class="chart-container">
+                        <i class="fas fa-chart-line fa-4x"></i>
+                        <p>Graphiques de tendances</p>
+                        <p class="chart-note">Intégration Chart.js en cours...</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Liste complète des cas</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Âge/Sexe</th>
+                                    <th>Maladie</th>
+                                    <th>Zone</th>
+                                    <th>Statut</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Patient #001</strong></td>
+                                    <td>34 ans / M</td>
+                                    <td>Choléra</td>
+                                    <td>Douala 3</td>
+                                    <td><span class="cas-badge suspect">Suspect</span></td>
+                                    <td>26/02/2024</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Patient #002</strong></td>
+                                    <td>12 ans / F</td>
+                                    <td>Rougeole</td>
+                                    <td>Yaoundé 2</td>
+                                    <td><span class="cas-badge confirme">Confirmé</span></td>
+                                    <td>25/02/2024</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Patient #003</strong></td>
+                                    <td>28 ans / F</td>
+                                    <td>Paludisme</td>
+                                    <td>Bafoussam</td>
+                                    <td><span class="cas-badge suspect">Suspect</span></td>
+                                    <td>24/02/2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE ALERTES -->
+            <div class="page" id="alertes">
+                <div class="card">
+                    <h3 class="card-title">
+                        <i class="fas fa-bell"></i>
+                        Système d'alertes
+                    </h3>
+                    <div class="alerts-detailed">
+                        <div class="alert-detail haute">
+                            <div class="alert-header">
+                                <div class="alert-info">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Choléra</h4>
+                                        <p>Douala 3</p>
+                                    </div>
+                                </div>
+                                <span class="alert-badge haute">Gravité Haute</span>
+                            </div>
+                            <div class="alert-stats">
+                                <div class="alert-stat">
+                                    <p class="stat-label-small">Cas recensés</p>
+                                    <p class="stat-value-small">8</p>
+                                </div>
+                                <div class="alert-stat">
+                                    <p class="stat-label-small">Date détection</p>
+                                    <p class="stat-value-small">26/02/2024</p>
+                                </div>
+                                <button class="btn-details">Voir détails</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-detail moyenne">
+                            <div class="alert-header">
+                                <div class="alert-info">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Rougeole</h4>
+                                        <p>Yaoundé 2</p>
+                                    </div>
+                                </div>
+                                <span class="alert-badge moyenne">Gravité Moyenne</span>
+                            </div>
+                            <div class="alert-stats">
+                                <div class="alert-stat">
+                                    <p class="stat-label-small">Cas recensés</p>
+                                    <p class="stat-value-small">5</p>
+                                </div>
+                                <div class="alert-stat">
+                                    <p class="stat-label-small">Date détection</p>
+                                    <p class="stat-value-small">25/02/2024</p>
+                                </div>
+                                <button class="btn-details">Voir détails</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-detail faible">
+                            <div class="alert-header">
+                                <div class="alert-info">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Paludisme</h4>
+                                        <p>Bafoussam</p>
+                                    </div>
+                                </div>
+                                <span class="alert-badge faible">Gravité Faible</span>
+                            </div>
+                            <div class="alert-stats">
+                                <div class="alert-stat">
+                                    <p class="stat-label-small">Cas recensés</p>
+                                    <p class="stat-value-small">12</p>
+                                </div>
+                                <div class="alert-stat">
+                                    <p class="stat-label-small">Date détection</p>
+                                    <p class="stat-value-small">24/02/2024</p>
+                                </div>
+                                <button class="btn-details">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- NOTIFICATION TOAST -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
